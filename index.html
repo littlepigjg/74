@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据清洗小助手</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>🧹 数据清洗小助手</h1>
+            <div class="header-actions">
+                <button id="undoBtn" class="btn btn-secondary" disabled title="撤销 (Ctrl+Z)">
+                    ↶ 撤销
+                </button>
+                <button id="redoBtn" class="btn btn-secondary" disabled title="重做 (Ctrl+Y)">
+                    ↷ 重做
+                </button>
+                <button id="exportBtn" class="btn btn-primary" disabled>
+                    📤 导出数据
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <aside class="sidebar">
+                <div class="panel">
+                    <h2>📁 数据导入</h2>
+                    <div class="import-area" id="importArea">
+                        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+                        <div class="import-content">
+                            <div class="import-icon">📊</div>
+                            <p>拖拽 CSV 或 Excel 文件到这里</p>
+                            <p class="import-hint">或点击选择文件</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>🛠️ 清洗工具</h2>
+                    <div class="tool-list">
+                        <button id="removeDuplicatesBtn" class="tool-btn" disabled>
+                            <span class="tool-icon">🔄</span>
+                            <span>删除重复行</span>
+                        </button>
+                        <button id="fillMissingBtn" class="tool-btn" disabled>
+                            <span class="tool-icon">✏️</span>
+                            <span>批量填充缺失值</span>
+                        </button>
+                        <button id="removeMissingBtn" class="tool-btn" disabled>
+                            <span class="tool-icon">🗑️</span>
+                            <span>删除缺失行</span>
+                        </button>
+                        <button id="convertTypeBtn" class="tool-btn" disabled>
+                            <span class="tool-icon">🔄</span>
+                            <span>转换数据类型</span>
+                        </button>
+                        <button id="filterBtn" class="tool-btn" disabled>
+                            <span class="tool-icon">🔍</span>
+                            <span>框选过滤</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>📈 列分析</h2>
+                    <div id="columnSelector" class="column-selector">
+                        <p class="empty-hint">导入数据后选择列查看分析</p>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="content">
+                <div class="panel data-panel">
+                    <div class="panel-header">
+                        <h2>📋 数据表格</h2>
+                        <div class="data-stats" id="dataStats">
+                            <span class="stat-item">0 行</span>
+                            <span class="stat-item">0 列</span>
+                        </div>
+                    </div>
+                    <div class="table-container" id="tableContainer">
+                        <div class="empty-state">
+                            <div class="empty-icon">📂</div>
+                            <p>导入 CSV 或 Excel 文件开始数据清洗</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel chart-panel">
+                    <div class="panel-header">
+                        <h2 id="chartTitle">📊 数据分布</h2>
+                        <div class="chart-tabs" id="chartTabs">
+                            <button class="chart-tab active" data-type="missing">缺失值</button>
+                            <button class="chart-tab" data-type="distribution">分布</button>
+                            <button class="chart-tab" data-type="outlier">异常值</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="modal" hidden>
+        <div class="modal-backdrop" data-close="true"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">操作</h3>
+                <button class="modal-close" data-close="true">×</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-close="true">取消</button>
+                <button class="btn btn-primary" id="modalConfirm">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/parsers.js"></script>
+    <script src="js/statistics.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/operations.js"></script>
+    <script src="js/exporter.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
